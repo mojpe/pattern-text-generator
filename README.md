@@ -1,66 +1,40 @@
 # Pattern Text Generator
 
-A small Python CLI application that generates natural-language text from a pattern of `S` (soft) and `T` (tough).
+A small Python command-line application that generates natural-language text from a repeating pattern of `S` and `T` characters.
 
-The numeric argument specifies how many times the entire pattern is repeated.
+- `S` represents **soft**
+- `T` represents **tough**
+
+The pattern repeats as necessary until the requested number of words has been generated.
 
 ## Requirements
 
-- Python 3.11+
+- Python 3.11 or later
+- [uv](https://docs.astral.sh/uv/) (recommended) or pip
 
-Choose either [uv](https://docs.astral.sh/uv/getting-started/installation/) or pip to set up the project.
+## Installation
 
-## Setup
+### Using uv
 
-### Option 1: Using uv (recommended)
-
-Clone the repository:
+Clone the repository and navigate to the project directory:
 
 ```bash
-git clone https://github.com/USERNAME/pattern-text-generator.git
+git clone https://github.com/YOUR_USERNAME/pattern-text-generator.git
 cd pattern-text-generator
 ```
 
-Install dependencies and create the virtual environment:
+Install the project and development dependencies:
 
 ```bash
-uv sync
+uv sync --extra dev
 ```
 
-Run the application:
+### Using pip
 
-```bash
-uv run pattern-generator STS 4
-```
-
-Run the tests:
-
-```bash
-uv run pytest -v
-```
-
-### Option 2: Using Python and pip
-
-If you don't have uv installed, you can use Python's built-in virtual environment support and pip.
-
-Create a virtual environment:
+Create and activate a virtual environment:
 
 ```bash
 python -m venv .venv
-```
-
-Activate it:
-
-**Windows (PowerShell):**
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-**macOS/Linux:**
-
-```bash
-source .venv/bin/activate
 ```
 
 Install the project and development dependencies:
@@ -69,51 +43,86 @@ Install the project and development dependencies:
 python -m pip install -e ".[dev]"
 ```
 
-Run the application:
-
-```bash
-pattern-generator STS 4
-```
-
-Run the tests:
-
-```bash
-python -m pytest -v
-```
-
 ## Usage
 
-The application accepts two positional arguments:
+Run the application with a pattern and the desired number of words:
 
 ```bash
-pattern-generator PATTERN COUNT
+uv run pattern-generator PATTERN COUNT
 ```
 
-- `PATTERN`: A non-empty sequence containing uppercase `S` and `T` characters.
-- `COUNT`: A positive integer specifying how many times the entire pattern is repeated.
-
-Examples:
+For example:
 
 ```bash
-pattern-generator STS 4
-pattern-generator STX 3
-pattern-generator ST many
+uv run pattern-generator STS 4
 ```
 
-Example output:
+Output:
 
 ```text
-Soft, tough, soft, soft, tough, soft, tough, soft, soft, tough, soft, tough, soft, tough and soft.
+Soft, tough, soft and soft.
 ```
 
-Invalid input produces a descriptive error message.
+The count specifies the total number of words to generate, not the number of times to repeat the entire pattern.
 
-## Tests
+The pattern cycles when the requested count exceeds its length.
 
-The test suite covers the text generation logic, input validation, and command-line interface.
+### Input validation
 
-Run all tests:
+- The pattern must be a non-empty string containing only uppercase `S` and `T` characters.
+- The count must be a positive integer.
+
+Invalid input produces an error message.
+
+## Running tests
+
+Run the test suite:
 
 ```bash
-pytest -v
+uv run pytest -v
+```
+
+Run tests with branch coverage:
+
+```bash
+uv run pytest --cov=pattern_generator --cov-branch --cov-report=term-missing
+```
+
+## Code quality
+
+Check code quality with Ruff:
+
+```bash
+uv run ruff check .
+```
+
+Check formatting:
+
+```bash
+uv run ruff format --check .
+```
+
+Automatically fix linting and formatting issues:
+
+```bash
+uv run ruff check . --fix
+uv run ruff format .
+```
+
+## Project structure
+
+```text
+pattern-text-generator/
+├── pattern_generator/
+│   ├── __init__.py
+│   ├── generator.py
+│   └── cli.py
+├── tests/
+│   ├── test_generator.py
+│   └── test_cli.py
+├── pyproject.toml
+├── uv.lock
+├── .python-version
+├── .gitignore
+└── README.md
 ```
