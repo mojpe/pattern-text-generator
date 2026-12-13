@@ -1,0 +1,33 @@
+[project]
+name = "pattern-text-generator"
+version = "0.1.0"
+description = "Generate text from S/T patterns."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+pattern-generator = "pattern_generator.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.14",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.14",
+    "pytest-cov>=6.0",
+]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+pythonpath = ["."]
+
+[tool.coverage.run]
+patch = ["subprocess"]
